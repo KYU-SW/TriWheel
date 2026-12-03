@@ -41,6 +41,24 @@ TriPle은 트리아지 데이터로 학습한 모델로 **KTAS 1~5단계별 확�
 
 로그인 없이 사용하며, 입력값은 서버로 전송되지 않습니다.
 
+### 화면 구성
+
+> 빌드한 프로그램을 가상 환자 예시와 가상의 값으로 찍은 화면입니다(실제 환자 정보 아님). 화면별 사용법은 [사용자 매뉴얼](docs/6_완료)에 있습니다.
+
+<img src="docs/images/screen_main.png" width="820" alt="간호사 화면 전체: 왼쪽 판정 기록, 가운데 환자 정보 입력, 오른쪽 평가 보조 결과, 아래 간호사 판정">
+
+| 결과 보드 (흉통 예시) | 판정 기록 | 근거와 한계 탭 | 좁은 화면 |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/images/screen_board.png" width="190"> | <img src="docs/images/screen_records.png" width="150"> | <img src="docs/images/screen_evidence.png" width="230"> | <img src="docs/images/screen_mobile.png" width="150"> |
+
+| 위험 신호·고위험 경고 | 경고 민감도 보통 → 매우 높음 (후보 범위 3–3 → 2–3단계) |
+| :---: | :---: |
+| <img src="docs/images/screen_redflag.png" width="300"> | <img src="docs/images/screen_sens_normal.png" width="260"> <img src="docs/images/screen_sens_veryhigh.png" width="260"> |
+
+**간호사 판정**: 후보 범위보다 덜 긴급한 단계를 고르면 재평가 안내가 나오고, 범위 밖이면 사유를 골라야 확정할 수 있습니다.
+
+<img src="docs/images/screen_decision.png" width="820" alt="간호사 판정 영역: 최종 KTAS 1~5 버튼, 재평가 안내, 범위 밖 사유 선택, 확정하고 기록 버튼">
+
 ## 기술 스택
 
 | 구분 | 내용 |
@@ -174,6 +192,7 @@ python run_all.py        # 교차검증 수치 출력 + model_12inputs.json 다�
 | `docs/4_구현` | 소스코드 문서관리서 |
 | `docs/5_시험` | 개요 및 테스트 전략, 단위·통합시험 계획서와 결과서, 통합시험 자동 확인 결과·캡처(`통합시험_자동확인`) |
 | `docs/6_완료` | 개발 완료 보고서, 사용자 매뉴얼(화면 사용법), 개발통합보고서 |
+| `docs/images` | README 화면 캡처 (가상 값) |
 | `triagehelp` | 웹 프로그램 소스코드 (`src` 화면·계산 규칙·모델 연결, `tests` 단위시험, `scripts` 모델 검증·통합시험 자동 확인) |
 | `model` | 판정 모델 학습·평가 코드와 모델 설명서 (`MODEL_SPEC.md`), 재현 방법 |
 
