@@ -100,6 +100,41 @@ npm run dev              # 개발 서버 (http://localhost:3000)
 npm run build            # 배포용 정적 파일 → dist/
 ```
 
+## 팀원별 담당
+
+| 이름 | GitHub |
+| --- | --- |
+| 정인교 | [ingyo0](https://github.com/ingyo0) |
+| 성지흥 | [heung001](https://github.com/heung001) |
+| 이승원 | [kikaella](https://github.com/kikaella) |
+
+저장소 커밋은 저장소 관리 담당(이승원) 계정으로 올렸기 때문에, 작업별 담당은 아래 표로 확인한다.
+
+| 구분 | 작업 | 결과물 (저장소 위치) | 담당 |
+| --- | --- | --- | --- |
+| 기획 | 주제 선정·시행 목적 정리, 논문 조사 | `docs/1_제안/` | 성지흥 |
+| 기획 | 초기개발 기획서 작성·재작업 | `docs/1_제안/TriPle 초기개발 기획서.docx` | 이승원 |
+| 기획 | 시스템 구성도 그림 | 초기개발 기획서 [그림 1] | 정인교 |
+| 분석 | 산출물관리기획서·형상관리기획서 | `docs/2_분석/` | 이승원 |
+| 분석 | 요구사항 분석서·요구사항 심사서 | `docs/2_분석/` | 이승원 |
+| 분석 | 위험관리계획서·품질관리계획서 | `docs/2_분석/` | 이승원 |
+| 데이터·모델 | 학습 데이터 조사·선정 (KTAS data.csv, MIMIC-IV-ED 데모) | — | 성지흥 |
+| 데이터·모델 | 특징 설계·전처리 (12입력, 파생 변수, 결측 중앙값) | `triagehelp/src/model_12inputs.json` | 정인교 |
+| 데이터·모델 | 모델 학습·교차검증 (고위험 로지스틱, 5단계 순서형) | `triagehelp/src/model_12inputs.json` | 정인교 |
+| 데이터·모델 | 예측 함수·후보 범위·시험 벡터 | `triagehelp/src/predict.js`, `test_vectors.json` | 정인교 |
+| 설계 | 화면 설계 (입력·결과 배치, 디자인 목업) | `docs/3_설계/` | 이승원 |
+| 설계 | 기본설계서·상세설계서 | `docs/3_설계/` | 이승원 |
+| 구현 | 웹 화면 (React·Vite triagehelp) | `triagehelp/src/main.jsx`, `styles.css`, `data.js` | 성지흥 |
+| 구현 | 모델 연결·판정 로직 (위험 신호, 경고 민감도, 판정 기록) | `triagehelp/src/modelAdapter.js`, `triageEngine.js` | 성지흥 |
+| 구현 | 결함 수정 (D-01 성능 수치, D-02 기록 저장 예외, D-03 소제목) | `triagehelp/src/main.jsx` | 성지흥 |
+| 구현 | 소스코드 문서관리서 | `docs/4_구현/` | 성지흥 |
+| 시험 | 단위시험 코드·모델 검증 스크립트 | `triagehelp/tests/`, `triagehelp/scripts/verify-model.mjs` | 성지흥 |
+| 시험 | 테스트 전략·단위시험 계획서·결과서 | `docs/5_시험/` | 성지흥 |
+| 시험 | 통합시험 계획서·결과서 (IT-01 ~ IT-30 수행) | `docs/5_시험/` | 성지흥 |
+| 관리 | 회의록 작성 (1 ~ 12차) | `docs/0_회의록/` | 이승원 |
+| 관리 | GitHub 저장소 관리·README·PR 병합 | `README.md` | 이승원 |
+| 발표 | 판넬 제작·발표 | — | 성지흥 |
+
 ## 문서 및 자료
 
 | 폴더 | 내용 |
