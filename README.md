@@ -2,7 +2,7 @@
 
 > 응급실 간호사가 환자 정보를 입력하면, 학습한 모델이 **KTAS 단계별 확률**과 **AI 후보 범위(참고)**를 바로 보여 주는 웹 프로그램
 
-2026 창의설계 2 · **세바퀴** 팀
+2026 창의설계 2 · **세바퀴(Triwheel)** 팀
 
 ---
 
@@ -127,9 +127,9 @@ npm run build            # 배포용 정적 파일 → dist/
 | 구현 | 웹 화면 (React·Vite triagehelp) | `triagehelp/src/main.jsx`, `styles.css`, `data.js` | 성지흥 |
 | 구현 | 모델 연결·판정 로직 (위험 신호, 경고 민감도, 판정 기록) | `triagehelp/src/modelAdapter.js`, `triageEngine.js` | 성지흥 |
 | 구현 | 결함 수정 (D-01 성능 수치, D-02 기록 저장 예외, D-03 소제목) | `triagehelp/src/main.jsx` | 성지흥 |
-| 구현 | 소스코드 문서관리서 | `docs/4_구현/` | 성지흥 |
+| 구현 | 소스코드 문서관리서 | `docs/4_구현/` | 정인교 |
 | 시험 | 단위시험 코드·모델 검증 스크립트 | `triagehelp/tests/`, `triagehelp/scripts/verify-model.mjs` | 성지흥 |
-| 시험 | 테스트 전략·단위시험 계획서·결과서 | `docs/5_시험/` | 성지흥 |
+| 시험 | 테스트 전략·단위시험 계획서·결과서 | `docs/5_시험/` | 정인교 |
 | 시험 | 통합시험 계획서·결과서 (IT-01 ~ IT-30 수행) | `docs/5_시험/` | 성지흥 |
 | 관리 | 회의록 작성 (1 ~ 12차) | `docs/0_회의록/` | 이승원 |
 | 관리 | GitHub 저장소 관리·README·PR 병합 | `README.md` | 이승원 |
