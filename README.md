@@ -2,7 +2,7 @@
 
 > 응급실 간호사가 환자 정보를 입력하면, 학습한 모델이 **KTAS 단계별 확률**과 **AI 후보 범위(참고)**를 바로 보여 주는 웹 프로그램
 
-2026 창의설계 2 · **세바퀴** 팀
+2026 창의설계 2 · **세바퀴(Triwheel)** 팀
 
 [![triagehelp 확인](https://github.com/KYU-SW/TriWheel/actions/workflows/triagehelp-check.yml/badge.svg)](https://github.com/KYU-SW/TriWheel/actions/workflows/triagehelp-check.yml) — 올릴 때마다 단위시험·모델 검증·빌드·통합시험 자동 확인을 GitHub에서 다시 실행
 
@@ -123,11 +123,11 @@ python run_all.py        # 교차검증 수치 출력 + model_12inputs.json 다�
 
 ## 팀원별 담당
 
-| 이름 | GitHub 계정 | 주요 담당 |
+| 이름 | GitHub | 주요 담당 |
 | --- | --- | --- |
-| 정인교 | `ingyo0` | 판정 모델: 특징 설계·전처리, 모델 학습·교차검증, 예측 함수(`predict.js`)·시험 벡터, 시스템 구성도 그림, 평가 후 보완(학습 재현·예측 함수 정리·일치율 분석·배경 근거) |
-| 성지흥 | `heung001` | 주제 선정·논문 조사·학습 데이터 선정, 웹 화면과 판정 로직 구현, 단위·통합시험, 구현·시험 단계 문서, 판넬 제작·발표 |
-| 이승원 | `kikaella` | 제안·분석·설계 단계 문서, 화면 설계, 회의록, GitHub 저장소 관리·README, 평가 후 보완(GitHub Actions·통합시험 자동 확인) |
+| 정인교 | [ingyo0](https://github.com/ingyo0) | 판정 모델: 특징 설계·전처리, 모델 학습·교차검증, 예측 함수(`predict.js`)·시험 벡터, 시스템 구성도 그림, 소스코드 문서관리서, 테스트 전략·단위시험 계획서·결과서, 추가 보완(학습 재현·예측 함수 정리·일치율 분석·배경 근거) |
+| 성지흥 | [heung001](https://github.com/heung001) | 주제 선정·논문 조사·학습 데이터 선정, 웹 화면과 판정 로직 구현, 단위시험 코드·모델 검증, 통합시험 계획서·결과서, 판넬 제작·발표 |
+| 이승원 | [kikaella](https://github.com/kikaella) | 제안·분석·설계 단계 문서, 화면 설계, 회의록, GitHub 저장소 관리·README, 추가 보완(GitHub Actions·통합시험 자동 확인) |
 
 > 저장소 커밋은 모두 이승원 계정(`kikaella`)으로 올렸습니다. 다른 팀원이 만든 코드·문서도 이 계정으로 정리해 올렸으므로, 커밋 작성자가 아니라 아래 표로 담당을 확인합니다.
 
@@ -148,9 +148,9 @@ python run_all.py        # 교차검증 수치 출력 + model_12inputs.json 다�
 | 구현 | 웹 화면 (React·Vite triagehelp) | `triagehelp/src/main.jsx`, `styles.css`, `data.js` | 성지흥 |
 | 구현 | 모델 연결·판정 로직 (위험 신호, 경고 민감도, 판정 기록) | `triagehelp/src/modelAdapter.js`, `triageEngine.js` | 성지흥 |
 | 구현 | 결함 수정 (D-01 성능 수치, D-02 기록 저장 예외, D-03 소제목) | `triagehelp/src/main.jsx` | 성지흥 |
-| 구현 | 소스코드 문서관리서 | `docs/4_구현/` | 성지흥 |
+| 구현 | 소스코드 문서관리서 | `docs/4_구현/` | 정인교 |
 | 시험 | 단위시험 코드·모델 검증 스크립트 | `triagehelp/tests/`, `triagehelp/scripts/verify-model.mjs` | 성지흥 |
-| 시험 | 테스트 전략·단위시험 계획서·결과서 | `docs/5_시험/` | 성지흥 |
+| 시험 | 테스트 전략·단위시험 계획서·결과서 | `docs/5_시험/` | 정인교 |
 | 시험 | 통합시험 계획서·결과서 (IT-01 ~ IT-30 수행) | `docs/5_시험/` | 성지흥 |
 | 관리 | 회의록 작성 (1 ~ 12차) | `docs/0_회의록/` | 이승원 |
 | 관리 | GitHub 저장소 관리·README·PR 병합 | `README.md` | 이승원 |
