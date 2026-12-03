@@ -1,0 +1,48 @@
+# triagehelp 자동 확인 — main에 올리거나 Pull Request를 열 때마다 GitHub 서버에서
+# 단위시험, 모델 계산 검증, 빌드, 통합시험 자동 확인을 다시 실행한다. 결과는 저장소 Actions 탭과 README 배지에서 본다.
+name: triagehelp 확인
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:        # Actions 탭에서 손으로 다시 실행할 수 있게
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: triagehelp
+    steps:
+      - name: 저장소 받기
+        uses: actions/checkout@v4
+
+      - name: Node.js 24 준비
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: triagehelp/package-lock.json
+
+      - name: 패키지 설치 (package-lock.json 버전 그대로)
+        run: npm ci
+
+      - name: 단위시험 (18개)
+        run: npm test
+
+      - name: 모델 계산 검증 (팀원 시험 사례 6건, 오차 1e-9 이내)
+        run: npm run verify:model
+
+      - name: 빌드
+        run: npm run build
+
+      - name: 통합시험 자동 확인 (빌드 결과를 Chrome으로 조작, IT 27개 항목 + 콘솔 오류)
+        run: npm run test:integration
+
+      - name: 통합시험 결과·캡처 보관 (Actions 실행 화면에서 내려받기)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: integration-results
+          path: triagehelp/test-results/integration

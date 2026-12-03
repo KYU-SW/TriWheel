@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "verify:model": "node scripts/verify-model.mjs",
+    "test:integration": "node scripts/integration-check.mjs",
     "test": "node --test tests/engine.test.mjs"
   },
   "dependencies": {
