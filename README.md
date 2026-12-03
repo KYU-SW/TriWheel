@@ -4,6 +4,8 @@
 
 2026 창의설계 2 · **세바퀴** 팀
 
+[![triagehelp 확인](https://github.com/KYU-SW/TriWheel/actions/workflows/triagehelp-check.yml/badge.svg)](https://github.com/KYU-SW/TriWheel/actions/workflows/triagehelp-check.yml) — 올릴 때마다 단위시험·모델 검증·빌드·통합시험 자동 확인을 GitHub에서 다시 실행
+
 ---
 
 ## 프로젝트 소개
@@ -14,6 +16,8 @@
 TriPle은 트리아지 데이터로 학습한 모델로 **KTAS 1~5단계별 확률(%)**, **AI 후보 범위(참고)**, 위험 신호와 판단 근거를 함께 보여 줍니다.
 시스템은 하나의 단계를 추천하지 않으며, **최종 KTAS는 간호사가 직접 확정**합니다.
 이를 통해 근무 인력의 판단 부담과 피로를 줄이고, 효율적인 응급실 운영을 돕는 것이 목표입니다.
+
+**근거** ([`docs/배경과_근거.md`](docs/배경과_근거.md)): 간호사 KTAS 판정은 전문가 판정과 85.3% 일치하지만 불일치의 70.4%가 과소분류이고(Moon 외 2019, 이 프로젝트 학습 데이터의 원 출처), 숙련 간호사끼리도 주호소를 다르게 고르면 판정이 38.0% 엇갈립니다(Park 외 2019). 피로도 감소는 아직 직접 근거가 없는 가설이며, 확인 계획을 같은 문서에 적었습니다.
 
 - **사용자**: 응급실 간호사 등 트리아지를 맡는 근무 인력
 - **개발 기간**: 2026.09 ~ 2026.12
@@ -44,9 +48,10 @@ TriPle은 트리아지 데이터로 학습한 모델로 **KTAS 1~5단계별 확�
 | 형태 | 웹 프로그램, **브라우저 단독**(서버·API 없음) |
 | 화면 | React 19 + Vite 8 (JavaScript, ES 모듈) |
 | 모델 | 고위험(KTAS 1~2) 로지스틱 회귀(Platt 보정) + 5단계 순서형 회귀, 입력 12개(특징 25개), 모델 파일 JSON(`src/model_12inputs.json`)과 예측기(`src/predict.js`)를 화면과 함께 빌드 |
-| 학습 데이터 | 한국 KTAS 데이터(전문가 판정 1,267건, 반복 교차검증) / 미국 MIMIC-IV-ED 데모는 탐색적 외부 확인에만 사용 |
-| 성능 (교차검증) | 고위험 AUROC 0.884, 재현율 0.909, 특이도 0.641 / 5단계 일치율 60.5% (목표 70% 미달) |
-| 시험 | Node.js 내장 `node:test`(단위시험 18개), 팀원 시험 사례 비교(`verify:model`) |
+| 학습 데이터 | 한국 KTAS 데이터(전문가 판정 1,267건, 5겹 층화 교차검증 3회 반복) / 미국 MIMIC-IV-ED 데모(ESI 기준, 222건)는 탐색적 확인에만 사용하며 외부 검증이 아님 |
+| 성능 (교차검증) | 고위험 AUROC 0.884, 재현율 0.909, 특이도 0.641 / 5단계 일치율 60.5% (목표 70% 미달, 원인·개선 방향은 [`model/ANALYSIS.md`](model/ANALYSIS.md)) / 화면 후보 범위 정답 포함 72.0 ~ 81.9% (민감도별) — `model/`의 학습 코드로 재현 가능 |
+| 학습 | Python(pandas, scikit-learn, scipy) — `model/` |
+| 시험 | Node.js 내장 `node:test`(단위시험 18개), 팀원 시험 사례 비교(`verify:model`), 통합시험 자동 확인(`test:integration`, 설치 없이 Chrome·Edge 원격 조작), GitHub Actions 자동 실행 |
 | 실행 환경 | 개발: 팀원 PC(`npm run dev`) / 운영: 빌드한 정적 파일을 병원 내부 웹서버에 두는 것을 전제 |
 | 협업 도구 | Microsoft Teams, Microsoft Project, GitHub |
 
@@ -85,7 +90,7 @@ TriPle은 트리아지 데이터로 학습한 모델로 **KTAS 1~5단계별 확�
 
 남은 과제: 고정 시험 데이터로 모델 성능 측정(재학습 필요), 팀 외 사용자 사용성 시험, 좁은 화면 버튼 크기.
 
-_기준일: 2026-12-01_
+_기준일: 2026-12-03_
 
 ## 실행 방법
 
@@ -93,23 +98,79 @@ Node.js가 필요합니다. Windows PowerShell에서 `npm` 실행이 막히면 `
 
 ```
 cd triagehelp
-npm install
+npm ci                   # package-lock.json 버전 그대로 설치
 npm test                 # 단위시험 18개
 npm run verify:model     # 팀원 시험 사례 6건과 모델 계산 비교
 npm run dev              # 개발 서버 (http://localhost:3000)
 npm run build            # 배포용 정적 파일 → dist/
+npm run test:integration # 통합시험 자동 확인 (빌드 후, PC의 Chrome 또는 Edge 사용)
 ```
+
+`test:integration`은 빌드 결과를 Chrome·Edge로 직접 조작해 통합시험 항목 27개(IT-01 ~ IT-27)를 확인하고, 결과표와 화면 캡처를 `triagehelp/test-results/integration/`에 남깁니다. 브라우저 위치가 다르면 `CHROME_PATH` 환경 변수로 알려 줍니다. 2026-12-03 실행 결과는 [`docs/5_시험/통합시험_자동확인`](docs/5_시험/통합시험_자동확인/README.md)에 있습니다(통과 27, 부분 통과 1 = IT-23 좁은 화면 버튼 크기).
+
+### 모델 학습 재현
+
+학습 데이터 `data.csv`는 저장소에 없습니다. 받는 곳과 자세한 내용은 [`model/README.md`](model/README.md)를 봅니다.
+
+```
+cd model
+pip install -r requirements.txt
+$env:PYTHONUTF8=1        # Windows PowerShell에서 한글 출력이 깨지지 않게
+python run_all.py        # 교차검증 수치 출력 + model_12inputs.json 다시 생성
+```
+
+2026-12-03에 다시 실행해 위 성능 수치가 그대로 나오고, 다시 만든 모델과 웹 프로그램 모델의 확률 차이가 5.1e-7 이하임을 확인했습니다.
+
+## 팀원별 담당
+
+| 이름 | GitHub 계정 | 주요 담당 |
+| --- | --- | --- |
+| 정인교 | `ingyo0` | 판정 모델: 특징 설계·전처리, 모델 학습·교차검증, 예측 함수(`predict.js`)·시험 벡터, 시스템 구성도 그림, 평가 후 보완(학습 재현·예측 함수 정리·일치율 분석·배경 근거) |
+| 성지흥 | `heung001` | 주제 선정·논문 조사·학습 데이터 선정, 웹 화면과 판정 로직 구현, 단위·통합시험, 구현·시험 단계 문서, 판넬 제작·발표 |
+| 이승원 | `kikaella` | 제안·분석·설계 단계 문서, 화면 설계, 회의록, GitHub 저장소 관리·README, 평가 후 보완(GitHub Actions·통합시험 자동 확인) |
+
+> 저장소 커밋은 모두 이승원 계정(`kikaella`)으로 올렸습니다. 다른 팀원이 만든 코드·문서도 이 계정으로 정리해 올렸으므로, 커밋 작성자가 아니라 아래 표로 담당을 확인합니다.
+
+| 구분 | 작업 | 결과물 (저장소 위치) | 담당 |
+| --- | --- | --- | --- |
+| 기획 | 주제 선정·시행 목적 정리, 논문 조사 | `docs/1_제안/` | 성지흥 |
+| 기획 | 초기개발 기획서 작성·재작업 | `docs/1_제안/TriPle 초기개발 기획서.docx` | 이승원 |
+| 기획 | 시스템 구성도 그림 | 초기개발 기획서 [그림 1] | 정인교 |
+| 분석 | 산출물관리기획서·형상관리기획서 | `docs/2_분석/` | 이승원 |
+| 분석 | 요구사항 분석서·요구사항 심사서 | `docs/2_분석/` | 이승원 |
+| 분석 | 위험관리계획서·품질관리계획서 | `docs/2_분석/` | 이승원 |
+| 데이터·모델 | 학습 데이터 조사·선정 (KTAS data.csv, MIMIC-IV-ED 데모) | — | 성지흥 |
+| 데이터·모델 | 특징 설계·전처리 (12입력, 파생 변수, 결측 중앙값) | `model/`, `triagehelp/src/model_12inputs.json` | 정인교 |
+| 데이터·모델 | 모델 학습·교차검증 (고위험 로지스틱, 5단계 순서형) | `model/`, `triagehelp/src/model_12inputs.json` | 정인교 |
+| 데이터·모델 | 예측 함수·후보 범위·시험 벡터 | `triagehelp/src/predict.js`, `test_vectors.json` | 정인교 |
+| 설계 | 화면 설계 (입력·결과 배치, 디자인 목업) | `docs/3_설계/` | 이승원 |
+| 설계 | 기본설계서·상세설계서 | `docs/3_설계/` | 이승원 |
+| 구현 | 웹 화면 (React·Vite triagehelp) | `triagehelp/src/main.jsx`, `styles.css`, `data.js` | 성지흥 |
+| 구현 | 모델 연결·판정 로직 (위험 신호, 경고 민감도, 판정 기록) | `triagehelp/src/modelAdapter.js`, `triageEngine.js` | 성지흥 |
+| 구현 | 결함 수정 (D-01 성능 수치, D-02 기록 저장 예외, D-03 소제목) | `triagehelp/src/main.jsx` | 성지흥 |
+| 구현 | 소스코드 문서관리서 | `docs/4_구현/` | 성지흥 |
+| 시험 | 단위시험 코드·모델 검증 스크립트 | `triagehelp/tests/`, `triagehelp/scripts/verify-model.mjs` | 성지흥 |
+| 시험 | 테스트 전략·단위시험 계획서·결과서 | `docs/5_시험/` | 성지흥 |
+| 시험 | 통합시험 계획서·결과서 (IT-01 ~ IT-30 수행) | `docs/5_시험/` | 성지흥 |
+| 관리 | 회의록 작성 (1 ~ 12차) | `docs/0_회의록/` | 이승원 |
+| 관리 | GitHub 저장소 관리·README·PR 병합 | `README.md` | 이승원 |
+| 발표 | 판넬 제작·발표 | — | 성지흥 |
+| 보완 | 학습 코드 공개·재현 확인, 예측 함수 정리(빌드 경고 제거) | `model/README.md`, `triagehelp/src/predict.js` | 정인교 |
+| 보완 | GitHub Actions·통합시험 자동 확인 | `.github/workflows/`, `triagehelp/scripts/integration-check.mjs`, `docs/5_시험/통합시험_자동확인/` | 이승원 |
+| 보완 | 일치율 미달 분석·배경 근거 정리 | `model/ANALYSIS.md`, `docs/배경과_근거.md` | 정인교 |
 
 ## 문서 및 자료
 
 | 폴더 | 내용 |
 | --- | --- |
 | `docs/0_회의록` | 회차별 회의록 (`TriPle 회의록 YYYY.MM.DD.docx`) |
+| `docs/배경과_근거.md` | 프로젝트 필요성의 논문 근거, 아직 근거가 없는 부분, 현장 확인 계획(안) |
 | `docs/1_제안` | 초기개발 기획서 |
 | `docs/2_분석` | 산출물관리기획서, 형상관리기획서, 요구사항 분석서, 요구사항 심사서, 위험관리계획서, 품질관리계획서 |
 | `docs/3_설계` | 기본설계서, 상세설계서 |
 | `docs/4_구현` | 소스코드 문서관리서 |
-| `docs/5_시험` | 개요 및 테스트 전략, 단위·통합시험 계획서와 결과서 |
-| `triagehelp` | 웹 프로그램 소스코드 (`src` 화면·계산 규칙·모델 연결, `tests` 단위시험, `scripts` 모델 검증) |
+| `docs/5_시험` | 개요 및 테스트 전략, 단위·통합시험 계획서와 결과서, 통합시험 자동 확인 결과·캡처(`통합시험_자동확인`) |
+| `triagehelp` | 웹 프로그램 소스코드 (`src` 화면·계산 규칙·모델 연결, `tests` 단위시험, `scripts` 모델 검증·통합시험 자동 확인) |
+| `model` | 판정 모델 학습·평가 코드와 모델 설명서 (`MODEL_SPEC.md`), 재현 방법 |
 
 문서 파일 이름은 `TriPle <문서명>.docx`이며 버전 번호를 붙이지 않는다. 변경 이력은 커밋 기록으로 확인한다.
